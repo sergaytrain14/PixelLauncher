@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelLauncher · руководство</title>
+    <style>
+        /* ----- Сброс и база — никакой прокрутки ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            /* полная блокировка прокрутки */
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f7f7f6;
+            color: #1c1c1c;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.8rem;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ----- Кнопка переключения языка ----- */
+        .lang-toggle {
+            position: fixed;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: #ffffff;
+            border: 1px solid #e0e0de;
+            border-radius: 40px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 470;
+            color: #1c1c1c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            z-index: 10;
+            font-family: inherit;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .lang-toggle:hover {
+            background: #f0efed;
+            border-color: #c5c5c2;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-toggle .lang-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        /* ----- Главный контейнер — резиновый, подстраивается под высоту ----- */
+        .card {
+            max-width: 740px;
+            width: 100%;
+            height: auto;
+            max-height: 98vh;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.2rem 2.4rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #efefee;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.1s ease;
+            overflow: hidden;
+        }
+
+        /* ----- Типографика — компактная, чтобы влезала ----- */
+        h1 {
+            font-size: 2rem;
+            font-weight: 540;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.1rem;
+            color: #0f0f0f;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #4a4a4a;
+            border-bottom: 1px solid #eaeae8;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        p {
+            margin-bottom: 0.9rem;
+            color: #232323;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        /* ----- Выделенные блоки (информационные карточки) ----- */
+        .insight-box {
+            background: #f5f4f2;
+            border-radius: 18px;
+            padding: 1rem 1.4rem;
+            margin: 0.8rem 0 1.2rem 0;
+            border-left: 5px solid #b0b0b0;
+            font-size: 0.96rem;
+            line-height: 1.5;
+        }
+
+        .insight-box strong {
+            font-weight: 550;
+            color: #0a0a0a;
+        }
+
+        .insight-box code,
+        .file-badge {
+            background: #e7e6e4;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.82rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            color: #1a1a1a;
+            font-weight: 450;
+            letter-spacing: 0.01em;
+            display: inline-block;
+            margin: 0 0.05rem;
+            white-space: nowrap;
+        }
+
+        /* ----- Шаг установки — аккуратный блок ----- */
+        .step-card {
+            background: #fafaf9;
+            border-radius: 18px;
+            padding: 0.9rem 1.4rem;
+            margin: 0.8rem 0 1.2rem 0;
+            border: 1px solid #eaeae8;
+        }
+
+        .step-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-card .file-badge {
+            background: #dddcd9;
+        }
+
+        /* ----- Мини-памятка (сводка) ----- */
+        .summary-line {
+            font-size: 0.92rem;
+            color: #2b2b2b;
+            background: #f3f2f0;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0.2rem 0 0.4rem 0;
+            line-height: 1.6;
+            align-self: flex-start;
+        }
+
+        .summary-line code {
+            background: transparent;
+            padding: 0 0.15rem;
+            font-weight: 480;
+            color: #0f0f0f;
+        }
+
+        /* ----- Разделитель ----- */
+        .divider-light {
+            height: 1px;
+            background: #eaeae8;
+            margin: 1.2rem 0 1rem 0;
+            flex-shrink: 0;
+        }
+
+        /* ----- Нижняя часть (подпись) ----- */
+        .footer-note {
+            font-size: 0.85rem;
+            color: #555555;
+            border-top: 1px solid #eaeae8;
+            padding-top: 1rem;
+            margin-top: 0.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.4rem 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .footer-note span {
+            opacity: 0.7;
+        }
+
+        /* ============================================================ */
+        /*  @media — адаптация под все размеры, без прокрутки            */
+        /* ============================================================ */
+
+        @media (min-height: 900px) {
+            .card {
+                padding: 3rem 3rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .subhead {
+                font-size: 1.1rem;
+                padding-bottom: 1.2rem;
+                margin-bottom: 1.6rem;
+            }
+            p {
+                font-size: 1.05rem;
+                margin-bottom: 1.2rem;
+            }
+            .insight-box {
+                padding: 1.4rem 1.8rem;
+                margin: 1.2rem 0 1.6rem 0;
+                font-size: 1rem;
+            }
+            .step-card {
+                padding: 1.2rem 1.8rem;
+                margin: 1.2rem 0 1.6rem 0;
+            }
+            .summary-line {
+                font-size: 1rem;
+                padding: 0.6rem 1.6rem;
+            }
+            .footer-note {
+                font-size: 0.95rem;
+                padding-top: 1.2rem;
+            }
+            .lang-toggle {
+                padding: 0.5rem 1.1rem;
+                font-size: 0.9rem;
+                top: 1.8rem;
+                right: 2rem;
+            }
+        }
+
+        @media (max-height: 780px) {
+            .card {
+                padding: 1.6rem 1.8rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+                margin-bottom: 0.05rem;
+            }
+            .subhead {
+                font-size: 0.9rem;
+                padding-bottom: 0.6rem;
+                margin-bottom: 0.8rem;
+            }
+            p {
+                font-size: 0.88rem;
+                margin-bottom: 0.6rem;
+            }
+            .insight-box {
+                padding: 0.7rem 1.2rem;
+                margin: 0.6rem 0 0.8rem 0;
+                font-size: 0.86rem;
+            }
+            .step-card {
+                padding: 0.7rem 1.2rem;
+                margin: 0.6rem 0 0.8rem 0;
+            }
+            .step-card p {
+                font-size: 0.88rem;
+                margin-bottom: 0.3rem;
+            }
+            .summary-line {
+                font-size: 0.82rem;
+                padding: 0.3rem 1rem;
+                margin: 0.1rem 0 0.2rem 0;
+            }
+            .divider-light {
+                margin: 0.8rem 0 0.6rem 0;
+            }
+            .footer-note {
+                font-size: 0.78rem;
+                padding-top: 0.6rem;
+                margin-top: 0.2rem;
+            }
+            .insight-box code,
+            .file-badge,
+            .step-card .file-badge {
+                font-size: 0.75rem;
+                padding: 0.05rem 0.6rem;
+            }
+            .lang-toggle {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.7rem;
+                top: 0.8rem;
+                right: 1rem;
+            }
+        }
+
+        @media (max-height: 650px) {
+            .card {
+                padding: 1rem 1.2rem;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 1.4rem;
+                margin-bottom: 0;
+            }
+            .subhead {
+                font-size: 0.78rem;
+                padding-bottom: 0.4rem;
+                margin-bottom: 0.5rem;
+                border-bottom-width: 1px;
+            }
+            p {
+                font-size: 0.78rem;
+                margin-bottom: 0.4rem;
+                line-height: 1.4;
+            }
+            .insight-box {
+                padding: 0.5rem 0.9rem;
+                margin: 0.4rem 0 0.5rem 0;
+                font-size: 0.76rem;
+                border-left-width: 3px;
+                border-radius: 14px;
+            }
+            .step-card {
+                padding: 0.5rem 0.9rem;
+                margin: 0.4rem 0 0.5rem 0;
+                border-radius: 14px;
+            }
+            .step-card p {
+                font-size: 0.78rem;
+                margin-bottom: 0.2rem;
+            }
+            .summary-line {
+                font-size: 0.72rem;
+                padding: 0.2rem 0.8rem;
+                margin: 0.1rem 0 0.2rem 0;
+                border-radius: 40px;
+            }
+            .divider-light {
+                margin: 0.5rem 0 0.4rem 0;
+            }
+            .footer-note {
+                font-size: 0.68rem;
+                padding-top: 0.4rem;
+                margin-top: 0.1rem;
+                border-top-width: 1px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.1rem;
+            }
+            .insight-box code,
+            .file-badge,
+            .step-card .file-badge {
+                font-size: 0.68rem;
+                padding: 0.05rem 0.5rem;
+            }
+            .lang-toggle {
+                padding: 0.2rem 0.6rem;
+                font-size: 0.65rem;
+                top: 0.6rem;
+                right: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 0.9rem 1rem;
+                border-radius: 18px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            .subhead {
+                font-size: 0.75rem;
+                padding-bottom: 0.3rem;
+                margin-bottom: 0.4rem;
+            }
+            p {
+                font-size: 0.75rem;
+                margin-bottom: 0.3rem;
+            }
+            .insight-box {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.72rem;
+                margin: 0.3rem 0 0.4rem 0;
+            }
+            .step-card {
+                padding: 0.4rem 0.8rem;
+                margin: 0.3rem 0 0.4rem 0;
+            }
+            .step-card p {
+                font-size: 0.75rem;
+            }
+            .summary-line {
+                font-size: 0.68rem;
+                padding: 0.15rem 0.7rem;
+            }
+            .footer-note {
+                font-size: 0.65rem;
+                padding-top: 0.3rem;
+            }
+            .insight-box code,
+            .file-badge,
+            .step-card .file-badge {
+                font-size: 0.62rem;
+                padding: 0.02rem 0.4rem;
+            }
+            .lang-toggle {
+                padding: 0.2rem 0.5rem;
+                font-size: 0.6rem;
+                top: 0.5rem;
+                right: 0.6rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .card {
+                padding: 0.6rem 0.7rem;
+                border-radius: 14px;
+            }
+            h1 {
+                font-size: 1.1rem;
+            }
+            .subhead {
+                font-size: 0.65rem;
+                padding-bottom: 0.2rem;
+                margin-bottom: 0.3rem;
+            }
+            p {
+                font-size: 0.65rem;
+                margin-bottom: 0.2rem;
+                line-height: 1.3;
+            }
+            .insight-box {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.62rem;
+                margin: 0.2rem 0 0.3rem 0;
+                border-left-width: 2px;
+                border-radius: 10px;
+            }
+            .step-card {
+                padding: 0.3rem 0.6rem;
+                margin: 0.2rem 0 0.3rem 0;
+                border-radius: 10px;
+            }
+            .step-card p {
+                font-size: 0.65rem;
+            }
+            .summary-line {
+                font-size: 0.6rem;
+                padding: 0.1rem 0.6rem;
+            }
+            .divider-light {
+                margin: 0.3rem 0 0.2rem 0;
+            }
+            .footer-note {
+                font-size: 0.55rem;
+                padding-top: 0.2rem;
+                border-top-width: 1px;
+            }
+            .insight-box code,
+            .file-badge,
+            .step-card .file-badge {
+                font-size: 0.55rem;
+                padding: 0.02rem 0.3rem;
+            }
+            .lang-toggle {
+                padding: 0.15rem 0.4rem;
+                font-size: 0.55rem;
+                top: 0.4rem;
+                right: 0.4rem;
+                gap: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Кнопка переключения языка -->
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-icon" id="langIcon">🌐</span>
+        <span id="langLabel">RU</span>
+    </button>
+
+    <div class="card" id="app">
+
+        <!-- Заголовок -->
+        <h1 id="title">Приветствуем в PixelLauncher</h1>
+        <div class="subhead" id="subhead">
+            Дружественное руководство — чтобы вы запустили лаунчер без ошибок.
+        </div>
+
+        <!-- Первый абзац -->
+        <p id="p1">
+            <strong>Прежде всего:</strong> перед запуском установщика и самого лаунчера <strong>отключите антивирус</strong>.
+            Если у вас Защитник Windows — запустите <span class="file-badge">off_defender.bat</span>, и он временно приостановит защиту.
+        </p>
+
+        <!-- Блок «Почему?» -->
+        <div class="insight-box" id="insight">
+            <strong>Почему антивирус мешает?</strong><br />
+            Любой антивирус помечает файлы лаунчера как потенциально опасные — потому что мы не подписываем их сертификатом. Это стандартная практика для небольших проектов: загрузка и запуск файлов вызывают ложные срабатывания.
+        </div>
+
+        <!-- Шаг установки -->
+        <div class="step-card" id="step">
+            <p style="font-weight: 470; margin-bottom: 0.1rem;">
+                ⚙️ <strong>Начало установки</strong>
+            </p>
+            <p id="stepText">
+                Запустите <span class="file-badge">install.bat</span> — скрипт сам загрузит все необходимые компоненты.
+            </p>
+        </div>
+
+        <!-- Короткая сводка -->
+        <div class="summary-line" id="summary">
+            <span style="opacity: 0.6; margin-right: 0.3rem;">→</span>
+            <span id="summaryPart1">отключите антивирус</span> (<code>off_defender.bat</code>)
+            <span style="display:inline-block; margin: 0 0.4rem; opacity: 0.25;">·</span>
+            <span id="summaryPart2">и перезапустите</span> <code>install.bat</code>
+        </div>
+
+        <div class="divider-light"></div>
+
+        <!-- Футер -->
+        <div class="footer-note">
+            <span id="footerAdvice">⚡ Рекомендуем запускать от имени администратора.</span>
+            <span style="font-weight: 350; letter-spacing: 0.01em;">PixelLauncher · руководство</span>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            // ----- Тексты для двух языков -----
+            const texts = {
+                ru: {
+                    title: 'Приветствуем в PixelLauncher',
+                    subhead: 'Дружественное руководство — чтобы вы запустили лаунчер без ошибок.',
+                    p1: '<strong>Прежде всего:</strong> перед запуском установщика и самого лаунчера <strong>отключите антивирус</strong>. Если у вас Защитник Windows — запустите <span class="file-badge">off_defender.bat</span>, и он временно приостановит защиту.',
+                    insight: '<strong>Почему антивирус мешает?</strong><br />Любой антивирус помечает файлы лаунчера как потенциально опасные — потому что мы не подписываем их сертификатом. Это стандартная практика для небольших проектов: загрузка и запуск файлов вызывают ложные срабатывания.',
+                    stepTitle: '⚙️ <strong>Начало установки</strong>',
+                    stepText: 'Запустите <span class="file-badge">install.bat</span> — скрипт сам загрузит все необходимые компоненты.',
+                    summaryPart1: 'отключите антивирус',
+                    summaryPart2: 'запустите',
+                    footerAdvice: '⚡ Рекомендуем запускать от имени администратора.'
+                },
+                en: {
+                    title: 'Welcome to PixelLauncher',
+                    subhead: 'A friendly guide — so you can run the launcher without errors.',
+                    p1: '<strong>First of all:</strong> before running the launcher installer and the launcher itself, <strong>disable your antivirus</strong>. If you have Windows Defender — run <span class="file-badge">off_defender.bat</span> and it will temporarily pause protection.',
+                    insight: '<strong>Why does antivirus interfere?</strong><br />Any antivirus marks launcher files as potentially dangerous — because we don\'t sign them with a certificate. This is standard practice for small projects: downloading and running files triggers false positives.',
+                    stepTitle: '⚙️ <strong>Installation start</strong>',
+                    stepText: 'Run <span class="file-badge">install.bat</span> — the script will download all necessary components automatically.',
+                    summaryPart1: 'disable antivirus',
+                    summaryPart2: 'run',
+                    footerAdvice: '⚡ We recommend running as administrator.'
+                }
+            };
+
+            let currentLang = 'ru'; // 'ru' или 'en'
+
+            // DOM-элементы
+            const titleEl = document.getElementById('title');
+            const subheadEl = document.getElementById('subhead');
+            const p1El = document.getElementById('p1');
+            const insightEl = document.getElementById('insight');
+            const stepEl = document.getElementById('step');
+            const stepTextEl = document.getElementById('stepText');
+            const summaryPart1El = document.getElementById('summaryPart1');
+            const summaryPart2El = document.getElementById('summaryPart2');
+            const footerAdviceEl = document.getElementById('footerAdvice');
+            const langLabel = document.getElementById('langLabel');
+
+            // Обновить интерфейс
+            function updateLanguage(lang) {
+                const t = texts[lang];
+                if (!t) return;
+
+                titleEl.textContent = t.title;
+                subheadEl.textContent = t.subhead;
+                p1El.innerHTML = t.p1;
+                insightEl.innerHTML = t.insight;
+
+                // Обновляем шаг: заголовок внутри step-card
+                const stepTitleP = stepEl.querySelector('p:first-child');
+                if (stepTitleP) {
+                    stepTitleP.innerHTML = t.stepTitle;
+                }
+                stepTextEl.innerHTML = t.stepText;
+
+                summaryPart1El.textContent = t.summaryPart1;
+                summaryPart2El.textContent = t.summaryPart2;
+                footerAdviceEl.textContent = t.footerAdvice;
+
+                // Обновляем кнопку
+                langLabel.textContent = lang.toUpperCase();
+                currentLang = lang;
+            }
+
+            // Переключение языка
+            function toggleLanguage() {
+                const nextLang = currentLang === 'ru' ? 'en' : 'ru';
+                updateLanguage(nextLang);
+            }
+
+            // Обработчик на кнопку
+            document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+
+            // Стартовый язык — русский
+            updateLanguage('ru');
+        })();
+    </script>
+
+</body>
+</html>
