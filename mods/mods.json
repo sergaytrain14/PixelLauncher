@@ -1,1 +1,26 @@
-
+[
+  {
+    "url": "https://gitlab.com/sergaytrain/pixellauncher/-/raw/main/fzzy_config-0.7.6+1.21+neoforge__1_.jar",
+    "archive": false
+  },
+  {
+    "url": "https://gitlab.com/sergaytrain/pixellauncher/-/raw/main/geckolib-neoforge-1.21.1-4.8.4__1_.jar",
+    "archive": false
+  },
+  {
+    "url": "https://gitlab.com/sergaytrain/pixellauncher/-/raw/main/kotlinforforge-5.11.0-all__1_.jar",
+    "archive": false
+  },
+  {
+    "url": "https://gitlab.com/sergaytrain/pixellauncher/-/raw/main/sodium-neoforge-0.8.13-beta.2_2Bmc1.21.1.jar",
+    "archive": false
+  },
+  {
+    "url": "https://gitlab.com/sergaytrain/pixellauncher/-/raw/main/voicechat-neoforge-1.21.1-2.6.22.jar",
+    "archive": false
+  },
+  {
+    "url": "https://filebin.net/y6qf1fqim7hees7n/thebrokenscript-neoforge-2.0.4+mc1.21.1-build.3282.jar",
+    "archive": false
+  }
+]
